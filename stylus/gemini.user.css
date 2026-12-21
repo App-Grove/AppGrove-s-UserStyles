@@ -1,0 +1,305 @@
+/* ==UserStyle==
+@name Gemini Simplifier
+@namespace appgrove.net
+@version 1.1.1
+@description GeminiのUIをChatGPTライクなUIに変更します。
+@author AppGrove
+@license Apache-2.0
+@homepageURL https://github.com/App-Grove/AppGrove-s-UserStyles
+@supportURL https://github.com/App-Grove/AppGrove-s-UserStyles/issues
+@updateURL https://raw.githubusercontent.com/App-Grove/AppGrove-s-UserStyles/refs/heads/main/stylus/gemini.user.css
+==/UserStyle== */
+
+@-moz-document domain("gemini.google.com") {
+/* 1. カラーパレット・装飾の簡素化（ライトテーマ基準 / .dark-theme でダーク） */
+:root,
+:where(.theme-host),
+:where(.theme-host):where(.light-theme),
+.light-theme {
+    --gem-sys-color--surface: #ffffff !important;
+    --lumi-sys-color--surface: #ffffff !important;
+    --bard-color-synthetic--chat-window-surface: #ffffff !important;
+
+    --gem-sys-color--surface-container-low: #f9f9f9 !important;
+    --gem-sys-color--surface-container: #f9f9f9 !important;
+    --bard-color-sidenav-background-desktop: #f9f9f9 !important;
+    --bard-color-sidenav-background-mobile: #f9f9f9 !important;
+    --lumi-sys-color--surface-dim: #f9f9f9 !important;
+
+    --gem-sys-color--surface-container-high: #f3f3f3 !important;
+    --gem-sys-color--surface-container-highest: #e9e9e9 !important;
+    --gem-sys-color--surface-bright: #ffffff !important;
+    --lumi-sys-color--surface-bright: #ffffff !important;
+
+    --gem-sys-color--on-surface: #0d0d0d !important;
+    --lumi-sys-color--on-surface: #0d0d0d !important;
+    --gem-sys-color--on-surface-variant: #424242 !important;
+    --gem-sys-color--on-surface-low: #6e6e6e !important;
+    --lumi-sys-color--on-surface-low: rgba(0, 0, 0, 0.1) !important;
+    --gem-sys-color--outline-variant: rgba(0, 0, 0, 0.1) !important;
+
+    --bard-color-lm-glow-chat: transparent !important;
+    --bard-color-lm-glow-bloom: transparent !important;
+    --lumi-sys-elevation--level1-color: transparent !important;
+    --lumi-sys-elevation--level2-color: rgba(0, 0, 0, 0.08) !important;
+
+    --lumi-sys-color--code-background: #f3f3f3 !important;
+    --lumi-sys-color--code-primary-text: #1f1f1f !important;
+    --lumi-sys-color--code-green-text: #116329 !important;
+    --lumi-sys-color--code-pink-text: #a40e78 !important;
+    --lumi-sys-color--code-red-text: #b33800 !important;
+
+    --gs-toggle-bg: #f3f3f3 !important;
+    --gs-toggle-border: rgba(0, 0, 0, 0.08) !important;
+    --gs-input-ring: rgba(0, 0, 0, 0.12) !important;
+    --gs-code-bg: #f3f3f3 !important;
+    --gs-code-border: rgba(0, 0, 0, 0.08) !important;
+    --gs-code-color-scheme: light !important;
+    --gs-divider: rgba(0, 0, 0, 0.08) !important;
+    --gs-scrollbar: rgba(0, 0, 0, 0.2) !important;
+}
+
+:root.dark-theme,
+body.dark-theme,
+body.dark-theme :where(.theme-host),
+:where(.theme-host):where(.dark-theme),
+.dark-theme {
+    --gem-sys-color--surface: #0e0e0e !important;
+    --lumi-sys-color--surface: #0e0e0e !important;
+    --bard-color-synthetic--chat-window-surface: #0e0e0e !important;
+
+    --gem-sys-color--surface-container-low: #181818 !important;
+    --gem-sys-color--surface-container: #181818 !important;
+    --bard-color-sidenav-background-desktop: #181818 !important;
+    --bard-color-sidenav-background-mobile: #181818 !important;
+    --lumi-sys-color--surface-dim: #181818 !important;
+
+    --gem-sys-color--surface-container-high: #212121 !important;
+    --gem-sys-color--surface-container-highest: #303030 !important;
+    --gem-sys-color--surface-bright: #212121 !important;
+    --lumi-sys-color--surface-bright: #212121 !important;
+
+    --gem-sys-color--on-surface: #ededed !important;
+    --lumi-sys-color--on-surface: #ededed !important;
+    --gem-sys-color--on-surface-variant: #cdcdcd !important;
+    --gem-sys-color--on-surface-low: #afafaf !important;
+    --lumi-sys-color--on-surface-low: rgba(255, 255, 255, 0.12) !important;
+    --gem-sys-color--outline-variant: rgba(255, 255, 255, 0.12) !important;
+
+    --bard-color-lm-glow-chat: transparent !important;
+    --bard-color-lm-glow-bloom: transparent !important;
+    --lumi-sys-elevation--level1-color: transparent !important;
+    --lumi-sys-elevation--level2-color: rgba(0, 0, 0, 0.25) !important;
+
+    --lumi-sys-color--code-background: #141414 !important;
+    --lumi-sys-color--code-primary-text: #fff !important;
+    --lumi-sys-color--code-green-text: #2a9c00 !important;
+    --lumi-sys-color--code-pink-text: #fb71f4 !important;
+    --lumi-sys-color--code-red-text: #ff5e16 !important;
+
+    --gs-toggle-bg: #1b1b1b !important;
+    --gs-toggle-border: rgba(255, 255, 255, 0.1) !important;
+    --gs-input-ring: rgba(255, 255, 255, 0.14) !important;
+    --gs-code-bg: #212121 !important;
+    --gs-code-border: rgba(255, 255, 255, 0.08) !important;
+    --gs-code-color-scheme: dark !important;
+    --gs-divider: rgba(255, 255, 255, 0.08) !important;
+    --gs-scrollbar: rgba(255, 255, 255, 0.2) !important;
+}
+
+.lm-glow {
+    display: none !important;
+}
+
+/* 2. トップ画面（zero-state）の入力欄を上下左右の中央に配置 */
+.center-input-layout .input-area-container.is-zero-state:not(.is-mobile) {
+    position: absolute !important;
+    top: auto !important;
+    bottom: 50vh !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin-inline: auto !important;
+    margin-bottom: -24px !important;
+    transform: none !important;
+    -webkit-transform: none !important;
+}
+
+/* 3. Chat / Task 切り替えをメインエリア上部中央へ配置 */
+chat-window {
+    position: relative !important;
+}
+
+chat-spark-toggle {
+    position: fixed !important;
+    top: 8px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    margin: 0 !important;
+    z-index: 1000 !important;
+    pointer-events: auto !important;
+}
+
+/* サイドバー展開時はメイン領域の中央に補正 */
+body.chat-app-side-nav-open chat-spark-toggle,
+    :has(top-bar-actions.side-nav-expanded) chat-spark-toggle {
+    left: calc(50% + 140px) !important;
+}
+
+chat-spark-toggle .gem-segmented-button-row {
+    background-color: var(--gs-toggle-bg) !important;
+    border: 1px solid var(--gs-toggle-border) !important;
+    border-radius: 9999px !important;
+    padding: 2px !important;
+}
+
+/* 4. 入力欄下の文字を非表示＆入力欄の高さ・プレースホルダー位置を調整 */
+hallucination-disclaimer,
+.capabilities-disclaimer,
+condensed-tos-disclaimer {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+input-container {
+    min-height: 0 !important;
+    padding-top: 4px !important;
+    padding-bottom: 10px !important;
+    padding-inline: 16px !important;
+    box-sizing: border-box !important;
+}
+
+.input-area-container {
+    max-width: 48rem !important;
+    width: 100% !important;
+    margin-inline: auto !important;
+    padding-bottom: 0 !important;
+    box-sizing: border-box !important;
+}
+
+input-area-v2 {
+    border-radius: 22px !important;
+    box-shadow: inset 0 0 0 1px var(--gs-input-ring) !important;
+}
+
+.ui-improvements-phase-1 .input-area,
+.ui-improvements-phase-1 .input-area:has(.text-input-field.simplified-input-area) {
+    --input-area-content-size: 32px !important;
+}
+
+.lm-input-redesign .text-input-field,
+.ui-improvements-phase-1 .text-input-field:where(.simplified-input-area) {
+    padding: 6px 10px !important;
+    column-gap: 6px !important;
+}
+
+.lm-input-redesign .text-input-field .single-line-format {
+    padding-block: 3px !important;
+}
+
+.lm-input-redesign .trailing-actions-wrapper {
+    height: 32px !important;
+}
+
+rich-textarea .ql-editor {
+    min-height: 24px !important;
+    line-height: 1.45 !important;
+    padding-block: 2px !important;
+}
+
+rich-textarea .ql-editor.ql-blank::before {
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    line-height: 1.45 !important;
+}
+
+/* 5. チャット画面の中央揃え補正と余白削減（メイン領域のみに限定） */
+.chat-history-scroll-container.lm {
+    --gradient-fade-height: 24px !important;
+}
+
+chat-window-content .chat-history,
+chat-window-content .chat-history.lm,
+chat-window-content.enable-extended-and-xl-grid .chat-history {
+    padding-top: 52px !important;
+    padding-inline: 16px !important;
+    margin-inline: 0 !important;
+    gap: 1.25rem !important;
+    box-sizing: border-box !important;
+}
+
+chat-window-content .chat-history.lm.overlay-input-gradient > .conversation-container:last-child {
+    padding-bottom: 84px !important;
+}
+
+/* コンテンツ幅を 48rem (768px) で厳密に中央揃え */
+.enable-extended-and-xl-grid .md-content > :not(#_),
+.enable-extended-and-xl-grid .conversation-container user-query,
+.enable-extended-and-xl-grid .conversation-container model-response-disclaimers,
+.enable-extended-and-xl-grid .response-container .response-container-header,
+.enable-extended-and-xl-grid .response-container .response-container-footer {
+    max-width: 48rem !important;
+    width: 100% !important;
+    margin-inline: auto !important;
+}
+
+/* ユーザー発言バブルの余白を縮小 */
+chat-window-content .chat-history.lm .user-query-container {
+    padding-bottom: 4px !important;
+}
+
+.enable-luminous-prompt-bubble .user-query-bubble-with-background {
+    padding: 10px 16px !important;
+    border-radius: 18px !important;
+}
+
+/* 6. Markdown内の余白・コード背景の調整 */
+.md-content,
+.md-content p {
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
+}
+
+.md-content > * + * {
+    margin-top: 0.75rem !important;
+}
+
+.md-content > * + :is(h1, h2, h3, h4, h5, h6) {
+    margin-top: 1.4rem !important;
+}
+
+.md-content li:not(:first-child) {
+    margin-top: 0.35rem !important;
+}
+
+.md-content :not(pre) > code:not(.code-container) {
+    background-color: var(--gs-code-bg) !important;
+    border: 1px solid var(--gs-code-border) !important;
+}
+
+.enable-luminous-code-block code {
+    color-scheme: var(--gs-code-color-scheme) !important;
+}
+
+/* 7. サイドバー境界線＆極細スクロールバー */
+mat-sidenav,
+.sidenav-with-history-container {
+    border-right: 1px solid var(--gs-divider) !important;
+}
+
+* {
+scrollbar-width: thin !important;
+    scrollbar-color: var(--gs-scrollbar) transparent !important;
+}
+
+::-webkit-scrollbar {
+    width: 6px !important;
+    height: 6px !important;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--gs-scrollbar) !important;
+    border-radius: 9999px !important;
+}
+}

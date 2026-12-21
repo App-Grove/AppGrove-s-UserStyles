@@ -16,6 +16,17 @@ AppGroveが管理するUserCSSのリストです。Stylusでの利用を想定�
 
 ## フィルターリスト
 
+### Gemini
+
+#### Gemini Simplifier
+
+Geminiをシンプルに表示するためのUserCSSです。ChatGPTに寄せたUIに変更します。
+
+[インストール](https://raw.githubusercontent.com/App-Grove/AppGrove-s-UserStyles/refs/heads/main/stylus/gemini.user.css)
+```
+https://raw.githubusercontent.com/App-Grove/AppGrove-s-UserStyles/refs/heads/main/stylus/gemini.user.css
+```
+
 ### Gigazine
 
 #### Gigazine Simplifier
